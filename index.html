@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherGuard - Enkripsi & Dekripsi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">CipherGuard</h1>
+            <p class="subtitle">Lindungi pesan Anda dengan enkripsi</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="encrypt">Enkripsi</button>
+            <button class="tab-button" data-tab="decrypt">Dekripsi</button>
+        </div>
+
+        <div class="tab-content">
+            <!-- Tab Enkripsi -->
+            <div id="encrypt-tab" class="tab-pane active">
+                <div class="form-group">
+                    <label for="original-message">Pesan Asli</label>
+                    <textarea id="original-message" placeholder="Ketik pesan yang ingin dienkripsi..." rows="5"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="encrypt-password">Password</label>
+                    <input type="password" id="encrypt-password" placeholder="Masukkan password enkripsi">
+                </div>
+                
+                <button id="encrypt-btn" class="action-btn">
+                    <span class="btn-text">Enkripsi Pesan</span>
+                    <div class="loading-spinner" style="display: none;">
+                        <div class="spinner"></div>
+                    </div>
+                </button>
+                
+                <div class="result-container">
+                    <label for="encrypted-message">Pesan Terenkripsi</label>
+                    <textarea id="encrypted-message" readonly rows="5"></textarea>
+                    <div class="copy-btn-container">
+                        <button id="copy-encrypted" class="copy-btn">Salin Teks</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Dekripsi -->
+            <div id="decrypt-tab" class="tab-pane">
+                <div class="form-group">
+                    <label for="encrypted-input">Pesan Terenkripsi</label>
+                    <textarea id="encrypted-input" placeholder="Tempel pesan terenkripsi di sini..." rows="5"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="decrypt-password">Password</label>
+                    <input type="password" id="decrypt-password" placeholder="Masukkan password dekripsi">
+                </div>
+                
+                <button id="decrypt-btn" class="action-btn">
+                    <span class="btn-text">Dekripsi Pesan</span>
+                    <div class="loading-spinner" style="display: none;">
+                        <div class="spinner"></div>
+                    </div>
+                </button>
+                
+                <div class="result-container">
+                    <label for="decrypted-message">Pesan Asli</label>
+                    <textarea id="decrypted-message" readonly rows="5"></textarea>
+                    <div class="copy-btn-container">
+                        <button id="copy-decrypted" class="copy-btn">Salin Teks</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notification" id="notification">
+            <span id="notification-text"></span>
+        </div>
+
+        <div class="loading-overlay" id="loading-overlay" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner large"></div>
+                <p>Memproses data...</p>
+            </div>
+        </div>
+
+        <footer>
+            <p class="copyright">CipherGuard I Hanzzcodee</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
